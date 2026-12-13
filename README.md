@@ -25,32 +25,59 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
+## Modular folder structure
 
-When you're ready, run:
+The project keeps routing, UI and shared code in separate folders. Everything inside `src/` can be imported with the `@/` alias (for example `@/theme/Colors`).
 
-```bash
-npm run reset-project
+```
+coffee-app-template-01/
+├── assets/
+│   ├── expo.icon/              # Expo app icon source
+│   ├── fonts/                  # Fraunces font files (.ttf)
+│   └── images/                 # App icon, Android icons, splash icon, favicon
+├── src/
+│   ├── app/                    # Expo Router routes only
+│   │   ├── _layout.tsx         # Root Stack navigator
+│   │   ├── index.tsx           # Entry screen
+│   │   └── (auth)/             # Auth route group
+│   │       ├── _layout.tsx
+│   │       ├── welcome-screen.tsx
+│   │       ├── login-screen.tsx
+│   │       └── signup-screen.tsx
+│   ├── modules/                # Feature UI, grouped by feature
+│   │   └── auth/
+│   │       └── screens/
+│   │           └── WelcomeScreen.tsx
+│   ├── theme/                  # Design tokens in one place
+│   │   ├── Colors.ts           # Light / dark color palettes and gradients
+│   │   ├── Typography.ts       # Font families, sizes, line heights, letter spacing
+│   │   ├── Spacing.ts          # Spacing scale
+│   │   └── BorderRadius.ts     # Border radius scale
+│   └── types/                  # Shared TypeScript types
+│       └── theme.types.ts      # Types for the theme tokens
+├── app.json                    # Expo app config
+├── tsconfig.json               # TypeScript config and the @/ path alias
+└── package.json
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### What each folder is for
 
-### Other setup steps
+1. **app** – only for routing. Each file is a screen route and `_layout.tsx` files define navigators. Don't write UI here; a route file just renders the matching screen from `modules`.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+2. **modules** – the UI part of the app: screens, animations, feature components and any new UI updates, grouped by feature (for example `modules/auth/screens`).
 
-## Learn more
+3. **components** – shared components, divided into two sub-folders: `ui` (basic building blocks) and `common` (reusable pieces made from them).
 
-To learn more about developing your project with Expo, look at the following resources:
+4. **hooks** – custom hooks, divided according to their functionality.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+5. **theme** – the app theme in one place: colors, typography, spacing and border radius.
 
-## Join the community
+6. **styles** – shared styles, divided according to where they are used.
 
-Join our community of developers creating universal apps.
+7. **types** – TypeScript types, divided according to the need (for example `theme.types.ts`).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+8. **store** – state management.
+
+9. **dummy** – dummy data used in the app.
+
+10. **assets** – local images and the font family files (can be deleted or changed according to your needs).
